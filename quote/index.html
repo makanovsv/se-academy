@@ -1200,7 +1200,9 @@ document.addEventListener("DOMContentLoaded", function () {
       note.hidden = true;
       return;
     }
-    if (!me || !me.email) { note.hidden = false; note.innerHTML = esc(A.login) + ' <a class="btn small" href="' + A.loginUrl + '">' + esc(A.loginBtn) + "</a>"; return; }
+    // 30.11.2026: a question from a fault page (?q=) survives the sign-in (the link from the e-mail may open in a new tab)
+    let qIn = ""; try { qIn = new URLSearchParams(location.search).get("q") || ""; if (qIn) localStorage.setItem("sea:q", qIn.slice(0, 300)); } catch (e) {}
+    if (!me || !me.email) { note.hidden = false; note.innerHTML = (qIn ? '<b>' + esc(qIn.slice(0, 300)) + '</b><br>' : "") + esc(A.login) + ' <a class="btn small" href="' + A.loginUrl + '">' + esc(A.loginBtn) + "</a>"; return; }
     box.querySelector("[data-ai-tabs]").hidden = false;
     form.hidden = false; show(me.ai);
     if (store) {
@@ -1234,7 +1236,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let img = null, doc = null;
     const ruA = S.lang === "ru";
     // 30.11.2026: a fault page sends its title as ?q= — put it in the box, the engineer adds details and sends
-    try { const q0 = new URLSearchParams(location.search).get("q"); if (q0 && !ta.value) { ta.value = q0.slice(0, 300) + (ruA ? ". Модель/серийный, что уже проверили: " : ". Model, what you already checked: "); } } catch (e) {}
+    try { let q0 = new URLSearchParams(location.search).get("q"); if (!q0) { q0 = localStorage.getItem("sea:q"); } localStorage.removeItem("sea:q"); if (q0 && !ta.value) { ta.value = q0.slice(0, 300) + (ruA ? ". Модель/серийный, что уже проверили: " : ". Model, what you already checked: "); } } catch (e) {}
     // 27.11.2026 SM: a PDF, TXT or ZIP goes along with the question; the server takes the text out
     const attName = (() => { const n = document.createElement("span"); n.className = "ai-att-name"; n.style.cssText = "font-size:14px;padding:6px 10px;word-break:break-all"; att.insertBefore(n, att.querySelector("[data-ai-att-x]")); return n; })();
     const setImg = (d) => { img = d; if (d) doc = null; att.hidden = !d && !doc; att.querySelector("img").hidden = !d; if (d) att.querySelector("img").src = d; attName.textContent = doc ? "📎 " + doc.name : ""; };
