@@ -147,6 +147,7 @@ Team access: every course can be bought for a team; companies can request an off
 
 ## Free reference
 
+- [What breaks most often in medical equipment, 2026 report](https://serviceengineer.academy/research/medical-equipment-failures-2026/): 7,558 field repair cases (2018–2026) by equipment type and subsystem; MRI cooling 40% of MRI discussions, CT computers and software 25%, lab analyser fluidics 31%. Free to cite.
 - [Fault library](https://serviceengineer.academy/faults/): real fault cases by equipment type
 - [Equipment and models](https://serviceengineer.academy/library/): how equipment works, by model
 - [All courses](https://serviceengineer.academy/courses/)
