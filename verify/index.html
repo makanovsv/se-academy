@@ -828,6 +828,8 @@ footer a{display:inline-block;margin:0 14px 4px 0}
 .m-chip:hover{border-color:var(--blue);color:var(--blue)}
 .m-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .m-cards{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-top:20px}
+.m-pop{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+@media(max-width:700px){.m-pop{grid-template-columns:1fr}}
 .m-card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--rule);border-radius:var(--r,12px);color:var(--text)}
 .m-card:hover{text-decoration:none}
 .m-card .label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}

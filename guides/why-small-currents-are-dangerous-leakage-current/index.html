@@ -828,6 +828,8 @@ footer a{display:inline-block;margin:0 14px 4px 0}
 .m-chip:hover{border-color:var(--blue);color:var(--blue)}
 .m-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .m-cards{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-top:20px}
+.m-pop{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+@media(max-width:700px){.m-pop{grid-template-columns:1fr}}
 .m-card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--rule);border-radius:var(--r,12px);color:var(--text)}
 .m-card:hover{text-decoration:none}
 .m-card .label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}
@@ -1817,7 +1819,9 @@ footer a{display:inline-block;margin:0 14px 4px 0}
       const cards = it ? '<div class="m-cards"><a class="m-card m-lesson" href="' + esc(it.u) + '"><span class="label">' + esc(L.free) + " · " + it.m + " " + L.min + '</span><b>' + esc(it.l) + '</b><span class="muted">' + esc(it.c) + '</span><span class="btn">' + esc(L.open) + '</span></a>' +
           '<div class="m-card m-ai"><span class="label">' + esc(L.ai) + "</span><p>" + esc(L.aiT) + '</p><a class="btn ghost" data-ask href="' + P + '/ai/">' + esc(L.aiB) + "</a></div></div>" : "";
       // equipment known: the lesson comes first (on a phone 21 buttons would push it below the fold)
-      box.innerHTML = '<h2 class="m-start-h">' + esc(L.h) + "</h2>" + (it ? cards + '<p class="m-start-q m-start-q2">' + esc(L.other) + "</p>" + chips : '<p class="m-start-q">' + esc(L.q) + "</p>" + chips);
+      // 3.12.2026: of 29 sign-ups since early November none picked equipment; show popular free lessons right away so the first click is a lesson, not a question
+      const pop = it ? "" : '<p class="m-start-q m-start-q2">' + esc(ru ? "Или сразу откройте популярный бесплатный урок:" : "Or open a popular free lesson right away:") + '</p><div class="m-pop">' + ["mri", "ct", "ultrasound", "xray"].map((kk) => D.items.find((x) => x.k === kk)).filter(Boolean).slice(0, 3).map((x) => '<a class="m-card m-lesson" data-ev="start-pop/' + esc(x.k) + '" href="' + esc(x.u) + '"><span class="label">' + esc(x.n) + " · " + x.m + " " + L.min + "</span><b>" + esc(x.l) + '</b><span class="muted">' + esc(x.c) + "</span></a>").join("") + "</div>";
+      box.innerHTML = '<h2 class="m-start-h">' + esc(L.h) + "</h2>" + (it ? cards + '<p class="m-start-q m-start-q2">' + esc(L.other) + "</p>" + chips : '<p class="m-start-q">' + esc(L.q) + "</p>" + chips + pop);
       box.hidden = false;
       const ask = box.querySelector("[data-ask]");
       if (ask) ask.addEventListener("click", () => { try { localStorage.setItem("sea:pendq", L.aiQ(it.n)); } catch (e) {} });
