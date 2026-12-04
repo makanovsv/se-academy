@@ -947,7 +947,7 @@ details.faq{border-top:1px solid rgba(127,127,127,.25);padding:12px 0}details.fa
       : { h: "My team", lead: "You bought seats for engineers. Enter an engineer's e-mail — they get a sign-in e-mail; each has their own lessons, exam and certificate. One seat is yours.", add: "Give a seat", ph: "engineer's e-mail", free: "seats free", rm: "remove", started: "started", lessons: "lessons done", cert: "certificate", err: { full: "All seats are taken.", exists: "This e-mail already has access to the course.", bad_email: "Check the e-mail.", started: "The engineer has started — the seat cannot be freed." } };
     const sec = document.createElement("section");
     sec.className = "team"; sec.style.margin = "28px 0";
-    const title = (slug) => { const c = document.querySelector('[data-my-course="' + slug + '"] h3'); return c ? c.textContent : slug; };
+    const title = (slug) => { if (slug === "allteam") return ru ? "Все курсы (места компании)" : "All courses (company seats)"; const c = document.querySelector('[data-my-course="' + slug + '"] h3'); return c ? c.textContent : slug; };
     sec.innerHTML = "<h2>" + L.h + "</h2><p class=muted>" + L.lead + "</p>" + me.team.map((g) => {
       const free = g.seats - 1 - g.members.length;
       const rows = g.members.map((m) => "<li>" + esc(m.email) + ' <span class="muted">· ' + (m.cert ? L.cert : m.lessons + " " + L.lessons) + "</span>" + (m.lessons || m.cert ? "" : ' <a href="#" data-team-rm="' + esc(m.email) + '" data-course="' + esc(g.course) + '">' + L.rm + "</a>") + "</li>").join("");
@@ -2032,7 +2032,7 @@ details.faq{border-top:1px solid rgba(127,127,127,.25);padding:12px 0}details.fa
       f.addEventListener("submit", (e) => {
         e.preventDefault();
         api("/api/exam/start", { course: ex.dataset.course, lang: S.lang, name: f.name.value }).then((r) => {
-          if (!r.ok) { em.textContent = r.data.error === "attempt_limit" ? t.limit : r.data.error; return; }
+          if (!r.ok) { em.textContent = r.data.error === "attempt_limit" ? t.limit : r.data.error === "cert_limit" ? (S.lang === "ru" ? "На помесячной подписке — один сертификат за каждый оплаченный месяц. Следующий экзамен откроется после следующего платежа; в годовой подписке ограничения нет." : "On the monthly plan you earn one certificate per paid month. The next exam opens after your next payment; the yearly plan has no limit.") : r.data.error; return; }
           const a = r.data, end = Date.now() + a.minutes * 60000;
           ex.innerHTML = '<p class="label" data-timer></p><form data-exam class="quiz">' + a.questions.map((q, i) => '<fieldset class="q"><legend>' + (i + 1) + ". " + esc(q.q) + "</legend>" + q.options.map((o, oi) => '<label><input type="radio" name="' + q.id + '" value="' + oi + '"> ' + esc(o) + "</label>").join("") + "</fieldset>").join("") + '<button class="btn" style="cursor:pointer;margin-top:16px">' + esc(t.examSubmit) + "</button></form>";
           const timer = ex.querySelector("[data-timer]");

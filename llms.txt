@@ -6,7 +6,7 @@ Who it is for: in-house biomedical / clinical engineering staff, independent ser
 
 Team access: every course can be bought for a team; companies can request an offer and invoice at https://serviceengineer.academy/quote/
 
-All-courses subscription: [all courses for one subscription](https://serviceengineer.academy/all-access/) — every Level 1, Level 2 and model course, with exams, CPD-hour certificates and SE AI (30 questions a day). $39 a month or $299 a year, pay by card, renews automatically, cancel any time; certificates earned stay valid after cancelling.
+All-courses subscription: [all courses for one subscription](https://serviceengineer.academy/all-access/) — every Level 1, Level 2 and model course, with exams, CPD-hour certificates and SE AI (30 questions a day). $39 a month (one certificate per paid month) or $299 a year (no certificate limit), pay by card, renews automatically, cancel any time; certificates earned stay valid after cancelling. Companies: $299 per engineer per year from 5 seats, $249 from 10 seats; the manager assigns seats and sees progress and certificates.
 
 ## Courses
 
