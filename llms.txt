@@ -6,6 +6,8 @@ Who it is for: in-house biomedical / clinical engineering staff, independent ser
 
 Team access: every course can be bought for a team; companies can request an offer and invoice at https://serviceengineer.academy/quote/
 
+All-courses subscription: [all courses for one subscription](https://serviceengineer.academy/all-access/) — every Level 1, Level 2 and model course, with exams, CPD-hour certificates and SE AI (30 questions a day). $39 a month or $299 a year, pay by card, renews automatically, cancel any time; certificates earned stay valid after cancelling.
+
 ## Courses
 
 - [Aeonmed Aeon 7200 / 7200A Anaesthesia Machine — Model Service](https://serviceengineer.academy/course/aeon-7200/) — Model; 5 lessons, 3 h, certificate; $99 per engineer, team of 5 $390. A model course for engineers who have passed Anaesthesia Workstation Service — Level 1. It takes the Aeon 7200A apart on paper: pipeline and cylinder inputs, the pneumatic O2 failure warning and N2O cut-off, the flowmeter bank with its O2-N2O link, the vaporiser manifold, the circle and absorber, the bellows and the O2-driven ventilator with its sensors, boards and battery. Then the engineer's checkout with your own instruments against the manufacturer's values, the maintenance schedule and its gaps, fault-finding from alarm group and test point to a proven part, and a complete return to service with electrical safety and a record. Independent course: not affiliated with or endorsed by Beijing Aeonmed Co., Ltd. Aeonmed and Aeon are trademarks of their owner; other names are trademarks of their respective owners.
