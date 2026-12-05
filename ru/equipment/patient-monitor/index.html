@@ -856,6 +856,21 @@ footer a{display:inline-block;margin:0 14px 4px 0}
 .allsub-incl{margin:18px 0 26px;padding-left:20px;line-height:1.8}
 .allsub-plans .card.best{border-color:var(--blue,#2f5bd3);box-shadow:0 0 0 2px var(--blue,#2f5bd3) inset}
 details.faq{border-top:1px solid rgba(127,127,127,.25);padding:12px 0}details.faq summary{cursor:pointer;font-weight:600}
+/* 05.12.2026 header: one account menu instead of Profile/Admin/Sign out; brand never wraps */
+.brand{flex:none;white-space:nowrap}
+nav.main a,.top-right a{white-space:nowrap}
+.acct{position:relative;display:flex}
+.acct summary{list-style:none;display:flex;align-items:center;gap:6px;padding:0 16px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;white-space:nowrap}
+.acct summary::-webkit-details-marker{display:none}
+.acct summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.acct summary:hover,.acct[open] summary{color:var(--blue)}
+.acct-m{position:absolute;right:0;top:100%;min-width:220px;background:#fff;border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:30}
+.acct-m a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);font-size:14px;border:0}
+.acct-m a:hover{background:var(--wash);text-decoration:none;color:var(--blue)}
+.acct-who{margin:0;padding:8px 12px 6px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--rule);margin-bottom:4px;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.acct summary{padding:0 10px}}
+header.top .wrap{max-width:1400px}
+@media (max-width:1500px) and (min-width:1181px){nav.main a{padding:0 12px}.top-right a,.acct summary{padding:0 12px}}
 </style></head><body>
 <div class="preview">Ранний доступ: курсы проходят проверку инженерами-практиками</div>
 <header class="top"><div class="wrap"><a class="brand" href="/ru/"><svg class="sq" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#002fa7"/><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-width="9"/><circle cx="50" cy="50" r="15" fill="none" stroke="#fff" stroke-width="9"/><rect x="50" y="50" width="50" height="50" fill="#fff"/><path d="M88.5 50A38.5 38.5 0 0 1 50 88.5L50 79.5A29.5 29.5 0 0 0 79.5 50Z" fill="#002fa7"/><path d="M69.5 50A19.5 19.5 0 0 1 50 69.5L50 60.5A10.5 10.5 0 0 0 60.5 50Z" fill="#002fa7"/></svg><span>Service Engineer<small>Academy</small></span></a><nav class="main"><a href="/ru/courses/">Курсы</a><a href="/ru/programs/">Программы</a><a href="/ru/teams/">Для команд</a><a href="/ru/trainings/">Тренинги</a><a href="/ru/library/" aria-current>Библиотека</a><a href="/ru/faculty/">Тренеры</a><a href="/ru/ai/">AI</a><a href="/verify/">Сертификаты</a></nav><div class="top-right"><a class="my" href="/ru/my/">Моё обучение</a><a href="/ru/login/" data-auth>Войти</a><a href="/equipment/patient-monitor/" hreflang="en">EN</a></div></div></header>
@@ -1082,7 +1097,7 @@ details.faq{border-top:1px solid rgba(127,127,127,.25);padding:12px 0}details.fa
     const title = bar.querySelector("[data-app-title]");
     const go = (name) => {
       open(false);
-      if (name === "out") { auth && auth.click(); return; }
+      if (name === "out") { api("/api/logout", {}).then(() => location.reload()); return; }
       if (name === "new") { box.querySelector("[data-ai-tab=chat]").click(); box.querySelector("[data-ai-new]").click(); name = "chat"; }
       else box.querySelector('[data-ai-tab="' + name + '"]').click();
       title.textContent = name === "chat" ? "SE AI" : A["tab" + name[0].toUpperCase() + name.slice(1)];
@@ -1919,9 +1934,15 @@ details.faq{border-top:1px solid rgba(127,127,127,.25);padding:12px 0}details.fa
     const auth = document.querySelector("[data-auth]");
     if (me && !me.offline) lsSet("me", me && me.email ? { email: me.email, ai: me.ai } : {});
     if (me && me.email) {
-      if (auth) { const pf = document.createElement("a"); pf.href = (S.lang === "ru" ? "/ru" : S.lang === "ar" ? "/ar" : "") + "/my/profile/"; pf.textContent = S.lang === "ru" ? "Профиль" : "Profile"; auth.parentElement.insertBefore(pf, auth); }
-      if (me.admin && auth) { const ad = document.createElement("a"); ad.href = "/admin/"; ad.textContent = S.lang === "ru" ? "Админка" : "Admin"; auth.parentElement.insertBefore(ad, auth); }
-      if (auth) { auth.textContent = t.signOut; auth.title = me.email; auth.addEventListener("click", (e) => { e.preventDefault(); api("/api/logout", {}).then(() => location.reload()); }); }
+      if (auth) {
+        const L = S.lang === "ru" ? { acc: "Аккаунт", pf: "Профиль", ad: "Админка" } : { acc: "Account", pf: "Profile", ad: "Admin" };
+        const pre = S.lang === "ru" ? "/ru" : S.lang === "ar" ? "/ar" : "";
+        const dd = document.createElement("details"); dd.className = "acct";
+        dd.innerHTML = '<summary title="' + esc(me.email) + '">' + esc(L.acc) + '</summary><div class="acct-m"><p class="acct-who">' + esc(me.email) + '</p><a href="' + pre + '/my/profile/">' + esc(L.pf) + "</a>" + (me.admin ? '<a href="/admin/">' + esc(L.ad) + "</a>" : "") + '<a href="#" data-out>' + esc(t.signOut) + "</a></div>";
+        dd.querySelector("[data-out]").addEventListener("click", (e) => { e.preventDefault(); api("/api/logout", {}).then(() => location.reload()); });
+        document.addEventListener("click", (e) => { if (!dd.contains(e.target)) dd.open = false; });
+        auth.replaceWith(dd);
+      }
       // merge server progress into local storage
       for (const [course, lessons] of Object.entries(me.progress || {})) lsSet(course, [...new Set([...lsGet(course), ...lessons])]);
       repaint();
