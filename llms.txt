@@ -118,7 +118,7 @@ All-courses subscription: [all courses for one subscription](https://serviceengi
 
 ## For companies
 
-- [Training for teams](https://serviceengineer.academy/teams/): one table of every engineer's courses, exam scores and certificates; training records as PDF or CSV for JCI and ISO audits; assign courses with due dates. 5 seats for the price of 4. Example company: https://api.serviceengineer.academy/training?demo=1
+- [Training for teams](https://serviceengineer.academy/teams/): one table of every engineer's courses, exam scores and certificates; training records as PDF or CSV for JCI and ISO audits; assign courses with due dates. Team subscription to every course: $299 per engineer per year from 5 seats, $249 from 10. Overview PDF: https://serviceengineer.academy/files/Service-Engineer-Academy-for-teams.pdf Example company: https://api.serviceengineer.academy/training?demo=1
 - [How to document the competency of biomedical engineers](https://serviceengineer.academy/guides/document-biomedical-engineer-competency/): what auditors look for and a simple training record that holds up, with what ISO 13485 clause 6.2 and ISO 9001 clause 7.2 expect and a CSV template
 - [For heads of service departments](https://serviceengineer.academy/managers/): courses and free guides for heads of biomedical engineering departments and service managers
 - [Factory vs independent service training](https://serviceengineer.academy/guides/factory-vs-independent-service-training/): when engineers need manufacturer training, when vendor-neutral courses are enough, and how to combine both
