@@ -121,7 +121,7 @@ All-courses subscription: [all courses for one subscription](https://serviceengi
 
 ## Service Engineer platform (medical equipment maintenance software)
 
-- [Service Engineer — medical equipment maintenance and field service software](https://serviceengineer.academy/fsm/): CMMS / field service management for clinics, hospital biomedical teams and medical equipment service companies: installed base registry, service requests, work orders, service reports, per-device history, built-in AI troubleshooting assistant. Free up to 30 devices (1 user, 20 AI questions a month); Standard $199 a month or $1,990 a year per clinic or service team, +$29 a month / +$290 a year per additional branch; Enterprise from $10,000 one-time (on-premise or custom, server and modules extra); PACS module about $1,310 plus about $650 installation. App: https://serviceengineer.app/en/ · Contact: ceo@serviceengineer.app
+- [Service Engineer — medical equipment maintenance and field service software](https://serviceengineer.app/field-service-software-for-medical-equipment): CMMS / field service management for clinics, hospital biomedical teams and medical equipment service companies: installed base registry, service requests, work orders, service reports, per-device history, built-in AI troubleshooting assistant. Free up to 30 devices (1 user, 20 AI questions a month); Standard $199 a month or $1,990 a year per clinic or service team, +$29 a month / +$290 a year per additional branch; Enterprise from $10,000 one-time (on-premise or custom, server and modules extra); PACS module about $1,310 plus about $650 installation. App: https://serviceengineer.app/en/ · Contact: ceo@serviceengineer.app
 
 ## For companies
 
