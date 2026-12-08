@@ -116,6 +116,10 @@ All-courses subscription: [all courses for one subscription](https://serviceengi
 - [An AI that does not invent medical equipment part numbers](https://serviceengineer.academy/ai/no-invented-part-numbers/): Why general AI invents medical equipment part numbers and how SE AI avoids it: part numbers looked up in 150,556 manufacturer catalogue lines, 'none found' instead of guessing; free search_parts MCP tool, no prices.
 - [Connect SE AI to Claude or ChatGPT (MCP)](https://serviceengineer.academy/ai/connect/): MCP server https://api.serviceengineer.academy/mcp
 
+## Service Engineer platform (medical equipment maintenance software)
+
+- [Service Engineer — medical equipment maintenance and field service software](https://serviceengineer.academy/fsm/): CMMS / field service management for clinics, hospital biomedical teams and medical equipment service companies: installed base registry, service requests, work orders, service reports, per-device history, built-in AI troubleshooting assistant. Free up to 30 devices (1 user, 20 AI questions a month); Standard $199 a month or $1,990 a year per clinic or service team, +$29 a month / +$290 a year per additional branch; Enterprise from $10,000 one-time (on-premise or custom, server and modules extra); PACS module about $1,300 plus about $650 installation. App: https://serviceengineer.app/en/ · Contact: ceo@serviceengineer.app
+
 ## For companies
 
 - [Training for teams](https://serviceengineer.academy/teams/): one table of every engineer's courses, exam scores and certificates; training records as PDF or CSV for JCI and ISO audits; assign courses with due dates. Team subscription to every course: $299 per engineer per year from 5 seats, $249 from 10. Overview PDF: https://serviceengineer.academy/files/Service-Engineer-Academy-for-teams.pdf Example company: https://api.serviceengineer.academy/training?demo=1

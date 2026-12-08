@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Field Service Management for Medical Equipment | Service Engineer</title>
-<meta name="description" content="Service Engineer is field service management built for medical equipment service teams: installed base, service requests, work orders and device history in one workspace, with an AI assistant that knows the devices.">
-<meta name="robots" content="noindex">
+<title>Medical Equipment Maintenance &amp; Field Service Software | Service Engineer</title>
+<meta name="description" content="Service Engineer is medical equipment maintenance and field service software for clinics and service companies: installed base, service requests, work orders and device history, with an AI troubleshooting assistant. Free for up to 30 devices; Standard $199 a month.">
+<link rel="canonical" href="https://serviceengineer.academy/fsm/">
 <meta property="og:title" content="Field Service Management for Medical Equipment">
 <meta property="og:description" content="One workspace for your service team, with an AI assistant that knows the devices.">
 <meta property="og:type" content="website">
@@ -18,12 +18,34 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Service Engineer",
+  "alternateName": "Service Engineer FSM",
   "applicationCategory": "BusinessApplication",
-  "applicationSubCategory": "Field Service Management",
-  "operatingSystem": "Web",
-  "description": "Field service management for medical equipment service teams: installed base registry, service requests, work orders, service reports and per-device history, with an AI assistant for troubleshooting.",
+  "applicationSubCategory": "Medical equipment maintenance software (CMMS) and field service management",
+  "operatingSystem": "Web, iOS, Android",
+  "description": "Medical equipment maintenance and field service software for clinics, hospital biomedical teams and medical equipment service companies: installed base registry, service requests, work orders, service reports and per-device history, with an AI assistant for troubleshooting.",
   "url": "https://serviceengineer.academy/fsm/",
-  "publisher": { "@type": "Organization", "name": "Service Engineer Ltd" }
+  "sameAs": ["https://serviceengineer.app/en/"],
+  "offers": [
+    { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Up to 30 devices, 1 user, 20 AI questions a month" },
+    { "@type": "Offer", "name": "Standard (monthly)", "price": "199", "priceCurrency": "USD", "description": "One clinic or service team; each additional branch +$29 a month", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "199", "priceCurrency": "USD", "unitCode": "MON" } },
+    { "@type": "Offer", "name": "Standard (yearly)", "price": "1990", "priceCurrency": "USD", "description": "One clinic or service team; each additional branch +$290 a year", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1990", "priceCurrency": "USD", "unitCode": "ANN" } },
+    { "@type": "Offer", "name": "Enterprise", "price": "10000", "priceCurrency": "USD", "description": "From $10,000 one-time; on-premise hosting or custom development; server and modules priced separately" }
+  ],
+  "publisher": { "@type": "Organization", "name": "Service Engineer Ltd", "url": "https://serviceengineer.app/en/", "email": "ceo@serviceengineer.app" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is Service Engineer?", "acceptedAnswer": { "@type": "Answer", "text": "Service Engineer is medical equipment maintenance and field service software. Clinics and service companies keep the installed base, service requests, work orders, service reports and the full history of each device in one workspace, with an AI assistant that helps engineers troubleshoot." } },
+    { "@type": "Question", "name": "Is there a free plan?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Free plan covers up to 30 devices for one user, with 20 AI questions a month, at no cost." } },
+    { "@type": "Question", "name": "How much does Service Engineer cost?", "acceptedAnswer": { "@type": "Answer", "text": "Free up to 30 devices. Standard is $199 a month or $1,990 a year for one clinic or service team; each additional branch is $29 a month or $290 a year. Enterprise starts at $10,000 one-time, with server and modules priced separately." } },
+    { "@type": "Question", "name": "Who is it for?", "acceptedAnswer": { "@type": "Answer", "text": "Independent medical equipment service organisations, distributors with a service department, and hospital or clinic biomedical teams." } },
+    { "@type": "Question", "name": "How is it different from a general-purpose CMMS or FSM?", "acceptedAnswer": { "@type": "Answer", "text": "History is kept per medical device, ready for a hospital audit; clinical staff can file a request in about two minutes; and the built-in AI assistant answers fault questions from service manuals and confirmed field repairs, showing the source." } },
+    { "@type": "Question", "name": "Can it be hosted on our own server?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, on the Enterprise plan: on-premise hosting or custom development, from $10,000 one-time, server and modules priced separately." } }
+  ]
 }
 </script>
 <style>
@@ -190,6 +212,7 @@
       <a href="#ai">AI assistant</a>
       <a href="#compare">Why not generic FSM</a>
       <a href="#who">Who it's for</a>
+      <a href="#pricing">Pricing</a>
     </nav>
     <a class="btn small" href="mailto:ceo@serviceengineer.app?subject=Service%20Engineer%20demo%20for%20our%20service%20team">Request a demo</a>
   </div>
@@ -199,12 +222,12 @@
 
 <div class="hero">
   <div class="wrap">
-    <span class="eyebrow">Field service management · Medical equipment</span>
+    <span class="eyebrow">Medical equipment maintenance · Field service</span>
     <h1>Field service management built for medical equipment.</h1>
     <p class="lead">One workspace for your service team: installed base, service requests, work orders and device history. With an AI assistant that knows the devices your engineers repair.</p>
     <div class="cta-row">
       <a class="btn" href="mailto:ceo@serviceengineer.app?subject=Service%20Engineer%20demo%20for%20our%20service%20team">Request a demo</a>
-      <a class="btn ghost" href="#what">See what you get</a>
+      <a class="btn ghost" href="#pricing">Free for up to 30 devices</a>
     </div>
   </div>
 </div>
@@ -341,6 +364,43 @@
   <div class="wrap">
     <h2>Built by a field engineer.</h2>
     <p class="sub" style="margin-bottom: 0;">Service Engineer was founded by Sergey Makanov, who spent 6.5 years as a GE Healthcare field engineer and now runs a medical equipment service company. The product comes from the daily work of that company's engineers.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing.</h2>
+    <p class="sub">Start free. Pay when the whole team works in it.</p>
+    <div class="grid g3">
+      <div class="card">
+        <span class="tag">Free</span>
+        <h3>$0</h3>
+        <p>Up to 30 devices, one user, 20 AI questions a month.</p>
+      </div>
+      <div class="card ai">
+        <span class="tag">Standard</span>
+        <h3>$199 a month or $1,990 a year</h3>
+        <p>One clinic or service team, cloud workspace, AI assistant for the team. Each additional branch +$29 a month or +$290 a year.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Enterprise</span>
+        <h3>From $10,000 one-time</h3>
+        <p>Hospital networks, public buyers and manufacturers. On-premise hosting or custom development; server and modules priced separately.</p>
+      </div>
+    </div>
+    <p class="sub" style="margin: 28px 0 0;">PACS module: about $1,300 per organisation plus about $650 for installation. Training for your engineers: Service Engineer Academy seats, <a href="https://serviceengineer.academy/all-access/">$299 per engineer a year from 5 seats, $249 from 10</a>.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions.</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Is there a free plan?</h3><p>Yes: up to 30 devices for one user, with 20 AI questions a month.</p></div>
+      <div class="card"><h3>Who is it for?</h3><p>Independent service organisations, distributors with a service department, and hospital or clinic biomedical teams.</p></div>
+      <div class="card"><h3>How is it different from a general CMMS?</h3><p>History per medical device, a request form made for clinical staff, and an AI assistant that answers fault questions from service manuals and confirmed field repairs.</p></div>
+      <div class="card"><h3>Can it run on our own server?</h3><p>Yes, on Enterprise: on-premise hosting or custom development, from $10,000 one-time.</p></div>
+    </div>
   </div>
 </section>
 
