@@ -1947,7 +1947,7 @@ header.top .wrap{max-width:1400px}
         return;
       }
       form.querySelector("button").disabled = true;
-      api("/api/login", { email, lang: S.lang, next: loginNext(), from: refPath() }).then((r) => { msg.textContent = r.ok ? t.sent : (r.data.error || "error"); form.querySelector("button").disabled = false; });
+      api("/api/login", { email, lang: S.lang, next: loginNext(), from: refPath() }).then((r) => { msg.textContent = r.ok ? t.sent : r.status === 429 ? (S.lang === "ru" ? "Ссылка уже отправлена: проверьте почту, в том числе «Спам». Повторить можно через 10 минут." : "The link is already on its way: check your inbox, including spam. You can ask again in 10 minutes.") : (r.data.error || "error"); form.querySelector("button").disabled = false; });
     });
   }
 
