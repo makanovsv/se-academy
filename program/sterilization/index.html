@@ -985,7 +985,7 @@ header.top .wrap{max-width:1400px}
     const title = (slug) => { if (slug === "allteam") return ru ? "Все курсы (места компании)" : "All courses (company seats)"; const c = document.querySelector('[data-my-course="' + slug + '"] h3'); return c ? c.textContent : slug; };
     sec.innerHTML = "<h2>" + L.h + "</h2><p class=muted>" + L.lead + "</p>" + me.team.map((g) => {
       const free = g.seats - 1 - g.members.length;
-      const rows = g.members.map((m) => "<li>" + esc(m.email) + ' <span class="muted">· ' + (m.cert ? L.cert : m.lessons + " " + L.lessons) + "</span>" + (m.lessons || m.cert ? "" : ' <a href="#" data-team-rm="' + esc(m.email) + '" data-course="' + esc(g.course) + '">' + L.rm + "</a>") + "</li>").join("");
+      const rows = g.members.map((m) => "<li>" + esc(m.email) + ' <span class="muted">· ' + (m.cert ? L.cert : m.lessons + " " + L.lessons) + (m.score != null ? " · " + (ru ? "экзамен" : "exam") + " " + m.score + "%" : "") + "</span>" + (m.lessons || m.cert ? "" : ' <a href="#" data-team-rm="' + esc(m.email) + '" data-course="' + esc(g.course) + '">' + L.rm + "</a>") + "</li>").join("");
       return '<div class="card" style="padding:18px;margin-top:14px"><b>' + esc(title(g.course)) + '</b> <span class="muted">· ' + L.free + ": " + free + " / " + g.seats + "</span><ul>" + rows + "</ul>" +
         (free > 0 ? '<form data-team-add="' + esc(g.course) + '" style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" required placeholder="' + L.ph + '" style="flex:1;min-width:220px"><button class="btn small">' + L.add + '</button></form>' : "") + '<p class="muted" data-team-msg></p></div>';
     }).join("");
