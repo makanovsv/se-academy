@@ -1966,9 +1966,13 @@ header.top .wrap{max-width:1400px}
         return;
       }
       form.querySelector("button").disabled = true;
-      api("/api/login", { email, lang: S.lang, next: loginNext(), from: refPath() }).then((r) => { msg.textContent = r.ok ? t.sent : r.status === 429 ? (S.lang === "ru" ? "Ссылка уже отправлена: проверьте почту, в том числе «Спам». Повторить можно через 10 минут." : "The link is already on its way: check your inbox, including spam. You can ask again in 10 minutes.") : (r.data.error || "error"); form.querySelector("button").disabled = false; });
+      api("/api/login", { email, lang: S.lang, next: loginNext(), from: refPath(), hp_note: hpVal(form) }).then((r) => { msg.textContent = r.ok ? t.sent : r.status === 429 ? (S.lang === "ru" ? "Ссылка уже отправлена: проверьте почту, в том числе «Спам». Повторить можно через 10 минут." : "The link is already on its way: check your inbox, including spam. You can ask again in 10 minutes.") : (r.data.error || "error"); form.querySelector("button").disabled = false; });
     });
   }
+
+  // Honeypot: an off-screen field people never see; form bots fill it and the API drops the request.
+  const hpVal = (f) => { const i = f && f.querySelector("input[name=hp_note]"); return i ? i.value : ""; };
+  document.querySelectorAll("form").forEach((f) => { if (f.querySelector("input[name=hp_note]")) return; const i = document.createElement("input"); i.name = "hp_note"; i.type = "text"; i.tabIndex = -1; i.autocomplete = "off"; i.setAttribute("aria-hidden", "true"); i.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0"; f.appendChild(i); });
 
   const ap = document.querySelector("[data-apply]");
   if (ap) ap.addEventListener("submit", (e) => {
@@ -2081,7 +2085,7 @@ header.top .wrap{max-width:1400px}
         const email = f.email.value.trim().toLowerCase(), fix = emailTypo(email);
         if (fix && warned !== email) { warned = email; msg.textContent = (ru ? "Может быть, " : "Did you mean ") + fix + "? " + (ru ? "Нажмите ещё раз, чтобы отправить как есть." : "Press again to send as typed."); return; }
         f.querySelector("button").disabled = true;
-        api("/api/login", { email, lang: S.lang, next: f.dataset.next, from: location.pathname }).then((r) => {
+        api("/api/login", { email, lang: S.lang, next: f.dataset.next, from: location.pathname, hp_note: hpVal(f) }).then((r) => {
           msg.textContent = r.ok ? (ru ? "Готово: откройте письмо и нажмите ссылку, она приведёт вас к материалу. Ссылка действует 30 минут." : "Done: open the e-mail and click the link, it takes you straight there. The link is valid for 30 minutes.") : r.data.error === "too_many" ? (ru ? "Слишком много попыток, попробуйте через 10 минут." : "Too many attempts, try again in 10 minutes.") : (r.data.error || "error");
           f.querySelector("button").disabled = false;
         });
