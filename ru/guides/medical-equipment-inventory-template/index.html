@@ -1368,7 +1368,7 @@ header.top .wrap{max-width:1400px}
     new MutationObserver(paintEmpty).observe(out, { childList: true });
     paintEmpty();
     empty.addEventListener("click", (e) => { const b = e.target.closest("[data-ai-ex]"); if (b) { ta.value = b.textContent; grow(); ta.focus(); } });
-    try { const pq = localStorage.getItem("sea:pendq"); if (pq) { localStorage.removeItem("sea:pendq"); ta.value = pq; grow(); } } catch (e) {}
+    try { const pq = localStorage.getItem("sea:pendq"); if (pq) { localStorage.removeItem("sea:pendq"); ta.value = pq; grow(); const k = pq.indexOf("..."); if (k >= 0) { ta.focus(); ta.setSelectionRange(k, k + 3); } } } catch (e) {}
     const cases = box.querySelector("[data-ai-cases]"), fresh = box.querySelector("[data-ai-new]"), sitesBox = box.querySelector("[data-ai-sites]"), crumb = box.querySelector("[data-ai-crumb]");
     // the open chat: id from the server, machine it is filed under (null = not filed yet)
     let chat = { id: null, machine_id: null, label: "" }, newFor = null, treeData = { sites: [], unfiled: [] };
@@ -1569,6 +1569,8 @@ header.top .wrap{max-width:1400px}
       e.preventDefault();
       if (busy) return;
       const q = ta.value.trim() || (img ? A.photoQ : doc ? (ruA ? "Разберите этот файл: что в нём важно для ремонта?" : "Look at this file: what matters for the repair?") : ""); if (!q) return;
+      // a template question with the "..." gap still unfilled would waste a free question
+      if (/(error|ошибка) \.\.\./i.test(q)) { const k = ta.value.indexOf("..."); ta.focus(); if (k >= 0) ta.setSelectionRange(k, k + 3); note.textContent = ruA ? "Впишите код ошибки или опишите, что происходит, вместо «...»." : "Type the error code or what happens in place of the \"...\"."; note.hidden = false; return; }
       const body = { text: doc ? q + "\n📎 " + doc.name : q };
       if (chat.id) body.chat_id = chat.id; else if (newFor) body.machine_id = newFor.id;
       if (img) { body.image = img; setImg(null); }
