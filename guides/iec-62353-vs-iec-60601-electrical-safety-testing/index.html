@@ -2079,7 +2079,7 @@ header.top .wrap{max-width:1400px}
       if (!f) return;
       if (me && me.email && f.dataset.pdf) { f.outerHTML = '<p><a class="btn" data-ev="pdf-direct" href="/guides/' + f.dataset.pdf + '.pdf" download>Download the PDF</a></p>'; return; }  // 13.12.2026 PDF checklists
       if (me && me.email) { f.outerHTML = '<p><a class="btn ghost" href="' + f.dataset.next + '">' + (ru ? "Открыть" : "Open") + " →</a></p>"; return; }
-      gsiButton(f, f.dataset.next, msg);
+      gsiButton(f, f.dataset.pdf ? location.pathname : f.dataset.next, msg);  // PDF box: back to the guide, where signed-in people get the download button
       let warned = "";
       f.addEventListener("submit", (e) => {
         e.preventDefault();
