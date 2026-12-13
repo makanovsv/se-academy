@@ -2073,6 +2073,7 @@ header.top .wrap{max-width:1400px}
       if (pay && owns(pay.dataset.course)) { box.remove(); return; }
       const f = box.querySelector("[data-capture]"), msg = box.querySelector("[data-capture-msg]"), ru = S.lang === "ru";
       if (!f) return;
+      if (me && me.email && f.dataset.pdf) { f.outerHTML = '<p><a class="btn" data-ev="pdf-direct" href="/guides/' + f.dataset.pdf + '.pdf" download>Download the PDF</a></p>'; return; }  // 13.12.2026 PDF checklists
       if (me && me.email) { f.outerHTML = '<p><a class="btn ghost" href="' + f.dataset.next + '">' + (ru ? "Открыть" : "Open") + " →</a></p>"; return; }
       gsiButton(f, f.dataset.next, msg);
       let warned = "";
@@ -2081,8 +2082,8 @@ header.top .wrap{max-width:1400px}
         const email = f.email.value.trim().toLowerCase(), fix = emailTypo(email);
         if (fix && warned !== email) { warned = email; msg.textContent = (ru ? "Может быть, " : "Did you mean ") + fix + "? " + (ru ? "Нажмите ещё раз, чтобы отправить как есть." : "Press again to send as typed."); return; }
         f.querySelector("button").disabled = true;
-        api("/api/login", { email, lang: S.lang, next: f.dataset.next, from: location.pathname, hp_note: hpVal(f) }).then((r) => {
-          msg.textContent = r.ok ? (ru ? "Готово: откройте письмо и нажмите ссылку, она приведёт вас к материалу. Ссылка действует 30 минут." : "Done: open the e-mail and click the link, it takes you straight there. The link is valid for 30 minutes.") : r.data.error === "too_many" ? (ru ? "Слишком много попыток, попробуйте через 10 минут." : "Too many attempts, try again in 10 minutes.") : (r.data.error || "error");
+        api("/api/login", { email, lang: S.lang, next: f.dataset.next, from: location.pathname, hp_note: hpVal(f), pdf: f.dataset.pdf || "" }).then((r) => {
+          msg.textContent = r.ok && f.dataset.pdf ? "Done: the PDF is on its way to " + email + ". If it is not there in a few minutes, check the spam folder." : r.ok ? (ru ? "Готово: откройте письмо и нажмите ссылку, она приведёт вас к материалу. Ссылка действует 30 минут." : "Done: open the e-mail and click the link, it takes you straight there. The link is valid for 30 minutes.") : r.data.error === "too_many" ? (ru ? "Слишком много попыток, попробуйте через 10 минут." : "Too many attempts, try again in 10 minutes.") : (r.data.error || "error");
           f.querySelector("button").disabled = false;
         });
       });
