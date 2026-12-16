@@ -1966,11 +1966,13 @@ header.top .wrap{max-width:1400px}
         return;
       }
       form.querySelector("button").disabled = true;
-      api("/api/login", { email, lang: S.lang, next: loginNext(), from: refPath(), hp_note: hpVal(form) }).then((r) => { msg.textContent = r.ok ? t.sent : r.status === 429 ? (S.lang === "ru" ? "Ссылка уже отправлена: проверьте почту, в том числе «Спам». Повторить можно через 10 минут." : "The link is already on its way: check your inbox, including spam. You can ask again in 10 minutes.") : (r.data.error || "error"); form.querySelector("button").disabled = false; });
+      api("/api/login", { email, lang: S.lang, next: loginNext(), from: refPath(), src: srcVal(), hp_note: hpVal(form) }).then((r) => { msg.textContent = r.ok ? t.sent : r.status === 429 ? (S.lang === "ru" ? "Ссылка уже отправлена: проверьте почту, в том числе «Спам». Повторить можно через 10 минут." : "The link is already on its way: check your inbox, including spam. You can ask again in 10 minutes.") : (r.data.error || "error"); form.querySelector("button").disabled = false; });
     });
   }
 
   // Honeypot: an off-screen field people never see; form bots fill it and the API drops the request.
+  // 16.12.2026 SM: where the person first came from (localStorage.sea_utm, set by the page counter), for the registration letter
+  const srcVal = () => { try { const u = JSON.parse(localStorage.sea_utm || "{}"); return u.utm_source ? (u.utm_source + (u.utm_medium && u.utm_medium !== "referral" ? " / " + u.utm_medium : "") + (u.utm_campaign ? " / " + u.utm_campaign : "")).slice(0, 80) : ""; } catch (e) { return ""; } };
   const hpVal = (f) => { const i = f && f.querySelector("input[name=hp_note]"); return i ? i.value : ""; };
   document.querySelectorAll("form").forEach((f) => { if (f.querySelector("input[name=hp_note]")) return; const i = document.createElement("input"); i.name = "hp_note"; i.type = "text"; i.tabIndex = -1; i.autocomplete = "off"; i.setAttribute("aria-hidden", "true"); i.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0"; f.appendChild(i); });
 
@@ -1987,6 +1989,8 @@ header.top .wrap{max-width:1400px}
     const auth = document.querySelector("[data-auth]");
     if (me && !me.offline) lsSet("me", me && me.email ? { email: me.email, ai: me.ai } : {});
     if (me && me.email) {
+      // 16.12.2026: report the first-touch source once per browser after sign-in (Google sign-in cannot carry it); the API keeps it only for new accounts
+      try { if (!localStorage.sea_src_sent && srcVal()) { localStorage.sea_src_sent = "1"; api("/api/signup-src", { src: srcVal() }); } } catch (e) {}
       if (auth) {
         const L = S.lang === "ru" ? { acc: "Аккаунт", pf: "Профиль", ad: "Админка" } : { acc: "Account", pf: "Profile", ad: "Admin" };
         const pre = S.lang === "ru" ? "/ru" : S.lang === "ar" ? "/ar" : "";
