@@ -1933,7 +1933,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // 27.11.2026 SM: "Sign in with Google" — one click, no e-mail link. The server checks Google's signed token.
   const GSI_ID = "118471972862-86qj9c8s8lq43592mokesfgemfsn480m.apps.googleusercontent.com";
   let gsiNext = "", gsiMsg = null, gsiLoad = null;
-  function gsiButton(before, next, msgEl) {
+  function gsiButton(before, next, msgEl, news) {  // news: the PDF box with the service-letter line (27.12.2026)
     // not inside the SE AI app: Google sign-in there ends in Safari, and the app's own browser never gets the session (SM 27.11.2026)
     if (!before || !before.parentNode || inApp) return;
     const box = document.createElement("div"); box.className = "gsi-box"; box.style.cssText = "margin:14px 0 10px;min-height:44px";
@@ -1944,7 +1944,7 @@ document.addEventListener("DOMContentLoaded", function () {
       // redirect mode (popups fail on phones and in-app browsers): Google posts the token to the API, the API sends the person to /login/?g=1
       lsSet("gsiNext", next || S.my);
       google.accounts.id.initialize({ client_id: GSI_ID, ux_mode: "redirect", login_uri: S.api + "/api/auth/google/redirect" });
-      google.accounts.id.renderButton(box, { theme: "outline", size: "large", text: "continue_with", shape: "rectangular", locale: S.lang === "ru" ? "ru" : "en", width: 300 });
+      google.accounts.id.renderButton(box, { theme: "outline", size: "large", text: "continue_with", shape: "rectangular", locale: S.lang === "ru" ? "ru" : "en", width: 300, click_listener: () => lsSet("gsiNews", news ? Object.assign({ ts: Date.now() }, news) : null) });
       gsiNext = gsiNext || next; gsiMsg = gsiMsg || msgEl;
     }).catch(() => { box.remove(); or.remove(); });
   }
@@ -1965,7 +1965,10 @@ document.addEventListener("DOMContentLoaded", function () {
     form.hidden = true; msg.textContent = t.checking;
     const nx = lsGet("gsiNext"), dest = typeof nx === "string" && /^\/(ru\/)?(course|program|guides|ai|model|courses|programs|my|fault)[A-Za-z0-9_\-\/]*$/.test(nx) ? nx : S.my;
     lsSet("gsiNext", null); lsSet("me", null);
-    location.replace(dest);
+    // 27.12.2026: Google pressed in a PDF box under the service-letter line = the same consent as the e-mail form there
+    const gn = lsGet("gsiNews"); lsSet("gsiNews", null);
+    if (gn && gn.ts && Date.now() - gn.ts < 1800000) api("/api/news-google", { pdf: gn.pdf, page: gn.page, text: gn.text }).then(() => location.replace(dest), () => location.replace(dest));
+    else location.replace(dest);
   } else if (form && token) {
     form.hidden = true; msg.textContent = t.checking;
     // a used link is not an error if this browser is already signed in (mail filters open links first, 18.11.2026)
@@ -2113,7 +2116,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!f) return;
       if (me && me.email && f.dataset.pdf) { const nl = box.querySelector("[data-news-line]"); if (nl) nl.remove(); f.outerHTML = '<p><a class="btn" data-ev="pdf-direct" href="/guides/' + f.dataset.pdf + '.pdf" download>Download the PDF</a></p>'; return; }  // 13.12.2026 PDF checklists
       if (me && me.email) { f.outerHTML = '<p><a class="btn ghost" href="' + f.dataset.next + '">' + (ru ? "Открыть" : "Open") + " →</a></p>"; return; }
-      gsiButton(f, f.dataset.pdf ? location.pathname : f.dataset.next, msg);  // PDF box: back to the guide, where signed-in people get the download button
+      const nl0 = box.querySelector("[data-news-line]");
+      gsiButton(f, f.dataset.pdf ? location.pathname : f.dataset.next, msg, f.dataset.pdf && nl0 ? { pdf: f.dataset.pdf, page: location.pathname, text: nl0.textContent.trim() } : null);  // PDF box: back to the guide, where signed-in people get the download button
       let warned = "";
       f.addEventListener("submit", (e) => {
         e.preventDefault();
