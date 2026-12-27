@@ -2073,7 +2073,7 @@ header.top .wrap{max-width:1400px}
       if (pay && owns(pay.dataset.course)) { box.remove(); return; }
       const f = box.querySelector("[data-capture]"), msg = box.querySelector("[data-capture-msg]"), ru = S.lang === "ru";
       if (!f) return;
-      if (me && me.email && f.dataset.pdf) { f.outerHTML = '<p><a class="btn" data-ev="pdf-direct" href="/guides/' + f.dataset.pdf + '.pdf" download>Download the PDF</a></p>'; return; }  // 13.12.2026 PDF checklists
+      if (me && me.email && f.dataset.pdf) { const nl = box.querySelector("[data-news-line]"); if (nl) nl.remove(); f.outerHTML = '<p><a class="btn" data-ev="pdf-direct" href="/guides/' + f.dataset.pdf + '.pdf" download>Download the PDF</a></p>'; return; }  // 13.12.2026 PDF checklists
       if (me && me.email) { f.outerHTML = '<p><a class="btn ghost" href="' + f.dataset.next + '">' + (ru ? "Открыть" : "Open") + " →</a></p>"; return; }
       gsiButton(f, f.dataset.pdf ? location.pathname : f.dataset.next, msg);  // PDF box: back to the guide, where signed-in people get the download button
       let warned = "";
